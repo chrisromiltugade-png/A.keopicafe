@@ -1,4 +1,4 @@
-const CACHE_NAME = 'akeopi-pos-v50';
+const CACHE_NAME = 'akeopi-pos-v51';
 const APP_SHELL = [
   './A.keopicafePOS.html',
   './tailwind.build.css',

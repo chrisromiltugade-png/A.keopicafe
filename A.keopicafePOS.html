@@ -12,13 +12,11 @@
   <link rel="icon" href="icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="icon.png" />
   <title>A.Keopi Cafe — Point of Sale (POS)</title>
-  <!-- Speed: warm up CDN connections early, but do NOT block first paint.
-       Tailwind/Firebase/Fonts load right after the splash screen below. -->
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+  <!-- Speed: warm up Firebase + font connections early. Tailwind CSS is
+       prebuilt locally (tailwind.build.css) so there is no CDN to wait for. -->
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
   <script>
     // Register the service worker immediately so the app shell and CDN
     // scripts can be served from cache on the next open (near-instant).
