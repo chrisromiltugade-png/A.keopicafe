@@ -12,46 +12,29 @@
   <link rel="icon" href="icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="icon.png" />
   <title>A.Keopi Cafe — Point of Sale (POS)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <!-- Speed: warm up CDN connections early, but do NOT block first paint.
+       Tailwind/Firebase/Fonts load right after the splash screen below. -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Playfair Display', 'serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            cream: {
-              50: '#FDFBF7',
-              100: '#F6EDE0',
-              200: '#EBDEC9',
-              300: '#DEC9AA',
-            },
-            forest: {
-              700: '#1C4B32',
-              800: '#133824',
-              900: '#0C2618',
-            },
-            espresso: {
-              700: '#5A2D18',
-              800: '#421E0E',
-              900: '#2A1208',
-            }
-          }
-        }
-      }
-    };
+    // Register the service worker immediately so the app shell and CDN
+    // scripts can be served from cache on the next open (near-instant).
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   </script>
+  <!-- Prebuilt Tailwind CSS: compiled ahead of time so app opens don't wait
+       for a runtime Tailwind compile or a CDN download. -->
+  <link rel="stylesheet" href="./tailwind.build.css" />
   <style>
+    /* Critical paint colors so there is never a white flash before Tailwind. */
+    html { background-color: #F6EDE0; }
+    html.dark { background-color: #0C0A09; }
+    body { background-color: #F6EDE0; }
+    html.dark body { background-color: #0C0A09; }
     /* Custom scrollbar for smooth POS tablet & desktop touch scrolling */
     ::-webkit-scrollbar {
       width: 6px;
@@ -342,6 +325,14 @@
       <div class="app-splash__progress"><div class="app-splash__bar"></div></div>
     </div>
   </div>
+
+  <!-- ==================== APP LIBS (loaded after splash so the splash paints first) ==================== -->
+  <!-- Fonts load without blocking the first paint (media=print swap trick). -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
   <!-- ==================== TOP NAVIGATION HEADER ==================== -->
   <header class="sticky top-0 z-30 bg-cream-50/95 dark:bg-stone-900/95 backdrop-blur border-b border-cream-200 dark:border-stone-800 px-3 sm:px-5 py-2.5 shadow-sm">
@@ -6587,12 +6578,7 @@
       }, 2200);
     }
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-  </script>
+    </script>
   <div id="pending-orders-panel" class="fixed right-3 top-[64px] z-[60] hidden w-[calc(100vw-24px)] max-w-md max-h-[70vh] flex-col rounded-2xl border border-cream-300 bg-white shadow-2xl dark:border-stone-700 dark:bg-stone-900">
     <div class="flex items-center justify-between gap-2 border-b border-cream-200 px-4 py-3 dark:border-stone-800">
       <div class="min-w-0">
